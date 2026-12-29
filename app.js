@@ -180,6 +180,7 @@
       let p = escHtml(part);
       p = p.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       p = p.replace(/`([^`]+)`/g, (_, code) => `<span class="math-iso" dir="ltr">${escHtml(code)}</span>`);
+      p = p.replace(/\n/g, '<br>');
       return p;
     }).join('');
   }
