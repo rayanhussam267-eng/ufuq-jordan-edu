@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f5c4d">
+  <meta name="description" content="أُفُق التعليمي | تطبيق ذكاء اصطناعي تعليمي للمنهج الأردني (الصف السادس – الثاني ثانوي 2026/2027) مع شروحات مفصّلة وملخصات وصور ناطقة واختبارات تفاعلية وأدوات للمعلم.">
+  <title>أُفُق التعليمي | المنهج الأردني الذكي</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="icon.svg" alt="شعار أُفُق التعليمي" class="brand-icon">
+      <div class="brand-text">
+        <h1 class="brand-title">أُفُق التعليمي</h1>
+        <span class="brand-sub">المنهج الأردني الذكي • 2026/2027</span>
+      </div>
+    </div>
+
+    <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-tab active" data-view="curriculum">📚 المنهاج</button>
+      <button class="nav-tab" data-view="studio">🎙️ أستوديو الصور</button>
+      <button class="nav-tab" data-view="ai">🤖 المساعد والاختبارات</button>
+      <button class="nav-tab" data-view="teacher">🧑‍🏫 أدوات المعلم</button>
+      <button class="nav-tab" data-view="guide">📖 الدليل</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="symbolToggleBtn" class="pill-btn active" title="التبديل بين رموز الكتاب المطور والعربية التوضيحية">
+        <span id="symbolToggleLabel">x, y</span>
+      </button>
+      <button id="openAiSettingsBtn" class="icon-btn" title="إعدادات الذكاء الاصطناعي الحي (اختياري)" aria-label="إعدادات الذكاء الاصطناعي">⚙️</button>
+      <button id="themeToggleBtn" class="icon-btn" title="تبديل المظهر الفاتح/الداكن" aria-label="تبديل المظهر">🌙</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- 1. Curriculum View -->
+    <section id="view-curriculum" class="view active" aria-label="المنهاج الدراسي">
+      <div class="hero-card">
+        <div>
+          <h2>المنهج الأردني الكامل (السادس – الثاني ثانوي)</h2>
+          <p>شروحات مفصّلة، ملخصات جاهزة للامتحان، أخطاء شائعة، وصور ناطقة برموز مطابقة لكتب المركز الوطني لتطوير المناهج وروابط مباشرة لموقع منهاجي.</p>
+        </div>
+        <div class="hero-badges">
+          <span class="hero-badge">نظام 30 / 70 المحدّث</span>
+          <span class="hero-badge">4 حقول أكاديمية + BTEC</span>
+          <span class="hero-badge">رموز دقيقة معزولة اتجاهياً</span>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3 class="section-title">اختر الصف الدراسي</h3>
+        <div class="flex-wrap">
+          <input id="subjectSearch" class="input" type="search" placeholder="ابحث عن مادة أو وحدة..." style="width:220px;padding:7px 12px">
+          <a id="minhajiGradeLink" class="btn btn-sm" href="https://minhaji.net/" target="_blank" rel="noopener">↗ فتح الصف في منهاجي</a>
+        </div>
+      </div>
+
+      <div id="gradeStrip" class="grade-strip" role="tablist" aria-label="الصفوف الدراسية"></div>
+      <div id="fieldStrip" class="field-strip" style="display:none" role="tablist" aria-label="الحقول الأكاديمية للتوجيهي"></div>
+      <div id="gradeNote" class="callout callout-tip" style="margin-bottom:14px;display:none"></div>
+
+      <div id="subjectsGrid" class="grid-3"></div>
+
+      <div id="lessonPanel" class="lesson-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Talking Images Studio -->
+    <section id="view-studio" class="view" aria-label="أستوديو صور الشرح الناطقة">
+      <div class="section-head" style="margin-top:0">
+        <div>
+          <h2 class="section-title">🎙️ أستوديو صور الشرح الناطقة</h2>
+          <p class="muted" style="margin:2px 0 0">انقر على أي رقم داخل المخطط لسماع الشرح المتزامن خطوة بخطوة، أو اصنع بطاقة شرح مخصصة ونزّلها كصورة PNG.</p>
+        </div>
+      </div>
+
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab active" data-studio-tab="interactive">المخططات التفاعلية (8)</button>
+        <button class="sub-tab" data-studio-tab="generator">مولّد صورة شرح مخصصة (PNG)</button>
+      </div>
+
+      <div id="studioInteractive">
+        <div id="diagramList" class="diagram-list"></div>
+        <div class="card">
+          <div class="flex-wrap" style="justify-content:space-between;margin-bottom:10px">
+            <div>
+              <h3 id="diagramTitle" style="margin:0;font-size:17px"></h3>
+              <span id="diagramMeta" class="muted"></span>
+            </div>
+            <span id="voiceStatusBadge" class="badge badge-info">جاهز للنطق الصوتي</span>
+          </div>
+
+          <div class="studio-stage">
+            <div>
+              <div id="svgStage" class="svg-frame"></div>
+              <div id="sliderControls" class="slider-panel" style="display:none"></div>
+              <div class="narration-bar">
+                <button id="playAllBtn" class="btn btn-primary btn-sm">▶ تشغيل الشرح الكامل</button>
+                <button id="stopVoiceBtn" class="btn btn-sm">⏹ إيقاف</button>
+                <label class="muted" style="display:inline-flex;align-items:center;gap:6px">
+                  السرعة:
+                  <select id="voiceRate" class="select" style="width:auto;padding:4px 8px;font-size:12.5px">
+                    <option value="0.85">0.85x</option>
+                    <option value="1" selected>1.0x</option>
+                    <option value="1.2">1.2x</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div id="stepsList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="studioGenerator" style="display:none">
+        <div class="card">
+          <h3 style="margin:0 0 10px">صمّم بطاقة شرح مصوّرة مخصصة</h3>
+          <div class="form-row cols-2">
+            <div class="field">
+              <label for="cardTitle">عنوان الدرس أو القانون</label>
+              <input id="cardTitle" class="input" value="قانون أوم للدارة الكهربائية">
+            </div>
+            <div class="field">
+              <label for="cardSubject">الصف / المادة</label>
+              <input id="cardSubject" class="input" value="العاشر – الفيزياء">
+            </div>
+          </div>
+          <div class="form-row cols-2">
+            <div class="field">
+              <label for="cardFormula">القانون أو المعادلة (يدعم ^ و _ و \frac و \sqrt)</label>
+              <input id="cardFormula" class="input" dir="ltr" value="V = I * R">
+            </div>
+            <div class="field">
+              <label for="cardTheme">نمط البطاقة</label>
+              <select id="cardTheme" class="select">
+                <option value="emerald">أخضر زمردي (علمي)</option>
+                <option value="navy">أزرق أكاديمي (رياضيات)</option>
+                <option value="amber">كهرماني دافئ (توجيهي)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field mb-2">
+            <label for="cardPoints">نقاط الشرح (كل سطر خطوة)</label>
+            <textarea id="cardPoints" class="textarea">الجهد الكهربائي V يُقاس بوحدة الفولت (V).
+التيار الكهربائي I يُقاس بوحدة الأمبير (A).
+المقاومة R تُقاس بوحدة الأوم (Ω).
+عند ثبوت المقاومة يتناسب التيار طردياً مع الجهد.</textarea>
+          </div>
+          <div class="flex-wrap">
+            <button id="renderCardBtn" class="btn btn-primary">✨ توليد البطاقة</button>
+            <button id="speakCardBtn" class="btn">🔊 قراءة البطاقة صوتياً</button>
+            <button id="downloadCardBtn" class="btn btn-accent">⬇️ تنزيل صورة PNG</button>
+          </div>
+          <canvas id="explainerCanvas" class="canvas-preview" width="1080" height="680"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AI Assistant & Interactive Quizzes -->
+    <section id="view-ai" class="view" aria-label="المساعد الذكي والاختبارات">
+      <div class="section-head" style="margin-top:0">
+        <h2 class="section-title">🤖 المساعد الذكي والاختبارات التفاعلية</h2>
+      </div>
+
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab active" data-ai-tab="assistant">المساعد الذكي</button>
+        <button class="sub-tab" data-ai-tab="quiz">الاختبارات التفاعلية</button>
+      </div>
+
+      <!-- Assistant -->
+      <div id="panelAssistant">
+        <div class="chat-box">
+          <div class="chat-topbar">
+            <div>
+              <strong>السياق الحالي:</strong>
+              <span id="chatContextLabel" class="badge badge-primary"></span>
+            </div>
+            <div class="flex-wrap">
+              <span id="aiModeBadge" class="badge badge-info">قاعدة معرفية محلية موثّقة</span>
+              <button id="clearChatBtn" class="btn btn-sm">مسح</button>
+            </div>
+          </div>
+
+          <div id="chatLog" class="chat-log" aria-live="polite"></div>
+
+          <div class="chat-quick" id="quickPrompts"></div>
+
+          <div class="chat-input-bar">
+            <button id="attachImgBtn" class="icon-btn" title="إرفاق صورة سؤال (يعمل مع مفتاح Gemini الحي)" aria-label="إرفاق صورة">📷</button>
+            <input id="chatImgInput" type="file" accept="image/*" hidden>
+            <textarea id="chatInput" rows="1" placeholder="اكتب سؤالك عن الدرس أو القانون..."></textarea>
+            <button id="sendChatBtn" class="btn btn-primary btn-sm">إرسال</button>
+          </div>
+        </div>
+        <div id="pendingImgBar" class="muted mt-1" style="display:none"></div>
+      </div>
+
+      <!-- Quiz -->
+      <div id="panelQuiz" style="display:none">
+        <div id="quizSetupCard" class="card">
+          <h3 style="margin:0 0 10px">إعداد اختبار تفاعلي</h3>
+          <div class="form-row cols-3">
+            <div class="field">
+              <label for="quizGrade">الصف</label>
+              <select id="quizGrade" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="quizSubject">المادة</label>
+              <select id="quizSubject" class="select"></select>
+            </div>
+            <div class="field">
+              <label for="quizMode">نمط الاختبار</label>
+              <select id="quizMode" class="select">
+                <option value="instant">فوري (تصحيح بعد كل سؤال)</option>
+                <option value="timed">موقوت (4 دقائق بمؤقت تنازلي)</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex-wrap">
+            <button id="startQuizBtn" class="btn btn-primary">▶ ابدأ الاختبار</button>
+            <span class="muted">يُحفظ سجل نتائجك محلياً على جهازك مع تشخيص نقاط الضعف.</span>
+          </div>
+        </div>
+
+        <div id="quizActiveCard" class="card" style="display:none"></div>
+        <div id="quizResultCard" class="card" style="display:none"></div>
+
+        <div class="card mt-3">
+          <div class="flex-wrap" style="justify-content:space-between">
+            <h3 style="margin:0;font-size:15.5px">سجل الاختبارات السابقة</h3>
+            <button id="clearHistoryBtn" class="btn btn-sm">مسح السجل</button>
+          </div>
+          <div id="quizHistoryList" class="mt-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Teacher Tools -->
+    <section id="view-teacher" class="view" aria-label="أدوات المعلم">
+      <div class="section-head" style="margin-top:0">
+        <h2 class="section-title">🧑‍🏫 أدوات المعلم ومدقّق الرموز</h2>
+      </div>
+
+      <div class="sub-tabs" role="tablist">
+        <button class="sub-tab active" data-teacher-tab="plan">خطة درس يومية (45 د)</button>
+        <button class="sub-tab" data-teacher-tab="exam">ورقة عمل / امتحان</button>
+        <button class="sub-tab" data-teacher-tab="symbols">مدقّق رموز الكتاب</button>
+      </div>
+
+      <!-- Lesson Plan -->
+      <div id="teacherPlan" class="card">
+        <div class="form-row cols-3">
+          <div class="field">
+            <label for="planGrade">الصف</label>
+            <select id="planGrade" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="planSubject">المادة</label>
+            <select id="planSubject" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="planDuration">زمن الحصة (دقيقة)</label>
+            <input id="planDuration" type="number" class="input" value="45" min="20" max="90">
+          </div>
+        </div>
+        <div class="form-row cols-2">
+          <div class="field">
+            <label for="planTopic">عنوان الدرس</label>
+            <input id="planTopic" class="input" value="حل المعادلة التربيعية بالتحليل">
+          </div>
+          <div class="field">
+            <label for="planTeacher">اسم المعلم/ة والمدرسة (اختياري)</label>
+            <input id="planTeacher" class="input" placeholder="مثال: أ. ريان – مدرسة الحسين">
+          </div>
+        </div>
+        <div class="flex-wrap">
+          <button id="genPlanBtn" class="btn btn-primary">توليد خطة الدرس</button>
+          <button id="copyPlanBtn" class="btn btn-sm">📋 نسخ</button>
+          <button id="printPlanBtn" class="btn btn-sm">🖨️ طباعة / PDF</button>
+        </div>
+        <div id="planOutput" class="output-box" style="display:none"></div>
+      </div>
+
+      <!-- Worksheet / Exam -->
+      <div id="teacherExam" class="card" style="display:none">
+        <div class="form-row cols-3">
+          <div class="field">
+            <label for="examGrade">الصف</label>
+            <select id="examGrade" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="examSubject">المادة</label>
+            <select id="examSubject" class="select"></select>
+          </div>
+          <div class="field">
+            <label for="examTotal">مجموع العلامات</label>
+            <select id="examTotal" class="select">
+              <option value="20">20 علامة</option>
+              <option value="40" selected>40 علامة</option>
+              <option value="100">100 علامة</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row cols-2">
+          <div class="field">
+            <label for="examTitle">عنوان الورقة / الامتحان</label>
+            <input id="examTitle" class="input" value="امتحان تقويمي – الوحدة الأولى">
+          </div>
+          <div class="field">
+            <label for="examShowKey">عرض نموذج الإجابة</label>
+            <select id="examShowKey" class="select">
+              <option value="yes" selected>نعم، أدرج نموذج الإجابة</option>
+              <option value="no">نسخة الطالب فقط</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex-wrap">
+          <button id="genExamBtn" class="btn btn-primary">توليد الورقة والامتحان</button>
+          <button id="copyExamBtn" class="btn btn-sm">📋 نسخ</button>
+          <button id="printExamBtn" class="btn btn-sm">🖨️ طباعة / PDF</button>
+        </div>
+        <div id="examOutput" class="output-box" style="display:none"></div>
+      </div>
+
+      <!-- Symbol Checker -->
+      <div id="teacherSymbols" class="card" style="display:none">
+        <h3 style="margin:0 0 6px">مدقّق ومُحوِّل رموز الكتاب المدرسي</h3>
+        <p class="muted" style="margin:0 0 12px">الصق أي معادلة خام أو LaTeX (مثل <code>\frac{x^2 - 5x + 6}{x - 2}</code> أو <code>H_2O + CO_2 &lt;=&gt; H_2CO_3</code> أو <code>\sqrt{x^2 + y^2}</code>) ليحوّلها التطبيق فوراً لصيغة الكتاب المدرسي المعزولة اتجاهياً بدون رموز معكوسة.</p>
+        <div class="field mb-2">
+          <label for="rawSymbolInput">النص أو المعادلة الخام</label>
+          <textarea id="rawSymbolInput" class="textarea" dir="ltr">المعادلة التربيعية: \frac{-b +- \sqrt{b^2 - 4ac}}{2a}  والتفاعل: CO_2 + H_2O <=> H_2CO_3  وقانون أوم: V = I * R</textarea>
+        </div>
+        <div class="flex-wrap">
+          <button id="checkSymbolsBtn" class="btn btn-primary">تحويل وتدقيق</button>
+          <button id="sampleChemBtn" class="btn btn-sm">مثال كيمياء</button>
+          <button id="samplePhysBtn" class="btn btn-sm">مثال فيزياء</button>
+          <button id="sampleMathBtn" class="btn btn-sm">مثال رياضيات</button>
+        </div>
+        <div id="symbolCheckOutput" class="output-box"></div>
+      </div>
+    </section>
+
+    <!-- 5. Comprehensive Guide -->
+    <section id="view-guide" class="view" aria-label="الدليل الشامل">
+      <div class="section-head" style="margin-top:0">
+        <h2 class="section-title">📖 الدليل الشامل للطالب والمعلم</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 8px">🎓 دليل استخدام الطالب</h3>
+          <ol style="margin:0;padding-inline-start:20px;color:var(--ink-dim);font-size:14px">
+            <li>اختر صفك من تبويب <strong>المنهاج</strong> (من السادس حتى الثاني عشر، مع فلتر الحقول الأربعة وBTEC للثاني عشر).</li>
+            <li>استخدم زر تبديل الرموز في الأعلى للتبديل بين <strong>رموز الكتاب المطور (`x, y`)</strong> و<strong>المرادف العربي (`س، ص`)</strong>.</li>
+            <li>اقرأ الشرح المفصّل والملخص و<strong>الخطأ الشائع</strong> قبل الانتقال للاختبار التفاعلي.</li>
+            <li>افتح <strong>أستوديو الصور</strong> للاستماع لشرح المخططات خطوة بخطوة أو لتجربة الشرائط التفاعلية في الرياضيات والفيزياء.</li>
+            <li>راجع سجل اختباراتك لتحديد المواضيع الضعيفة ثم أعد حل الأسئلة الخاطئة فقط.</li>
+          </ol>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px">🧑‍🏫 دليل استخدام المعلم</h3>
+          <ol style="margin:0;padding-inline-start:20px;color:var(--ink-dim);font-size:14px">
+            <li>استخدم مولّد <strong>خطة الدرس اليومية</strong> لإعداد خطة رسمية (نتاجات، تمهيد، استراتيجيات، تقويم، واجب) جاهزة للطباعة PDF.</li>
+            <li>أنشئ <strong>أوراق عمل وامتحانات</strong> مع توزيع علامات تلقائي ونموذج إجابة منفصل.</li>
+            <li>مرّر أي سؤال أو معادلة عبر <strong>مدقّق رموز الكتاب</strong> قبل طباعتها لضمان سلامة الكسور والأسس والصيغ الكيميائية.</li>
+            <li>استخدم <strong>مولّد بطاقات الشرح (PNG)</strong> لإرسال ملخصات مصوّرة واضحة لطلبة الصف عبر مجموعات الدراسة.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <h3 style="margin:0 0 8px">⚖️ نظام التوجيهي الأردني المحدّث (30 / 70 – 2026/2027)</h3>
+        <div class="callout callout-info" style="margin-top:6px">
+          المجموع الكلي للامتحان العام <strong>1000 علامة</strong>: <strong>300 علامة (30%)</strong> في السنة الأولى (الحادي عشر) و<strong>700 علامة (70%)</strong> في السنة الثانية (الثاني عشر، بواقع 175 علامة لكل مبحث وزاري تخصصي).
+        </div>
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>المرحلة / الحقل</th>
+              <th>المباحث الوزارية الأساسية</th>
+              <th>ملاحظة مهمة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الحادي عشر (30%)</strong></td>
+              <td>اللغة العربية (100)، اللغة الإنجليزية (100)، التربية الإسلامية (60)، تاريخ الأردن (40)</td>
+              <td>لجيل 2010+ وفق التحديث الأحدث: العربية والرياضيات والتربية الإسلامية وتاريخ الأردن في الحادي عشر، وينتقل الإنجليزي المتقدم للثاني عشر.</td>
+            </tr>
+            <tr>
+              <td><strong>الحقل الصحي (70%)</strong></td>
+              <td>الكيمياء، العلوم الحياتية، الإنجليزي المتقدم، مبحث اختياري علمي</td>
+              <td>بوابة الطب وطب الأسنان والصيدلة والتمريض والعلوم الطبية المساندة.</td>
+            </tr>
+            <tr>
+              <td><strong>العلوم والتكنولوجيا والهندسة (70%)</strong></td>
+              <td>الرياضيات، الفيزياء، الإنجليزي المتقدم، مبحث اختياري</td>
+              <td>للهندسة بفروعها وتخصصات الحاسوب والذكاء الاصطناعي والعلوم الأساسية.</td>
+            </tr>
+            <tr>
+              <td><strong>اللغات والعلوم الإنسانية والاجتماعية (70%)</strong></td>
+              <td>مباحث إنسانية ولغوية تخصصية + الإنجليزي المتقدم</td>
+              <td>للآداب واللغات والتربية والقانون والعلوم الاجتماعية والشرعية.</td>
+            </tr>
+            <tr>
+              <td><strong>حقل الأعمال (70%)</strong></td>
+              <td>رياضيات الأعمال، الثقافة المالية، الإنجليزي المتقدم، مبحث اختياري</td>
+              <td>لإدارة الأعمال والمحاسبة والتمويل والاقتصاد.</td>
+            </tr>
+            <tr>
+              <td><strong>BTEC المهني التقني</strong></td>
+              <td>تقييم قائم على المشاريع العملية والتكليفات التطبيقية</td>
+              <td>معترف به دولياً (Pearson) ويتيح سوق العمل أو التعليم العالي وفق أسس القبول.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card mt-3">
+        <h3 style="margin:0 0 8px">🧮 مرجع رموز الكتاب المدرسي الأردني</h3>
+        <div id="symbolRefContainer"></div>
+      </div>
+
+      <div class="card mt-3">
+        <h3 style="margin:0 0 8px">🔗 ربط منهاجي والذكاء الاصطناعي الحي (RAG / Gemini)</h3>
+        <p style="font-size:14px;color:var(--ink-dim);margin:0 0 10px">
+          يعمل التطبيق حالياً بالكامل محلياً بدون خادم مدفوع عبر قاعدة معرفية موثّقة لتجنّب الأخطاء والهلوسة. يمكنك ربط مفتاح <strong>Gemini API</strong> مباشرة من زر الإعدادات <strong>(⚙️)</strong> في الأعلى لتفعيل الإجابات الحية وتحليل صور الدفاتر، مع حفظ المفتاح على جهازك فقط.
+        </p>
+        <div class="flex-wrap mb-2">
+          <a class="btn btn-sm" href="https://minhaji.net/" target="_blank" rel="noopener">↗ موقع منهاجي (الكتب والدروس)</a>
+          <a class="btn btn-sm" href="https://nccd.gov.jo/" target="_blank" rel="noopener">↗ المركز الوطني لتطوير المناهج</a>
+          <button id="copySysPromptBtn" class="btn btn-sm">📋 نسخ تعليمات النظام الصارمة</button>
+        </div>
+        <div id="sysPromptBox" class="code-block">أنت معلم خبير متخصص حصراً في المنهاج الأردني (الصف السادس الأساسي وحتى الثاني ثانوي 2026/2027) الصادر عن المركز الوطني لتطوير المناهج.
+قواعد إلزامية لا تحيد عنها:
+1. اكتب بالعربية الفصحى المبسطة الواضحة خطوة بخطوة.
+2. التزم برموز الكتاب المدرسي الدقيقة (x, y, a, b, V, I, R, H₂O, CO₂ ⇌ H₂CO₃) واعزل المعادلات بوضوح دون خلط أو عكس.
+3. إذا لم تكن متأكداً من رقم صفحة أو نص حرفي من طبعة الكتاب، قل ذلك بصراحة ولا تختلق معلومات.
+4. اختم كل شرح بملخص من سطرين وتنبيه حول خطأ شائع يقع فيه الطلبة.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="تنقل الهاتف">
+    <button class="nav-tab active" data-view="curriculum"><span class="nav-ico">📚</span><span>المنهاج</span></button>
+    <button class="nav-tab" data-view="studio"><span class="nav-ico">🎙️</span><span>الصور</span></button>
+    <button class="nav-tab" data-view="ai"><span class="nav-ico">🤖</span><span>المساعد</span></button>
+    <button class="nav-tab" data-view="teacher"><span class="nav-ico">🧑‍🏫</span><span>المعلم</span></button>
+    <button class="nav-tab" data-view="guide"><span class="nav-ico">📖</span><span>الدليل</span></button>
+  </nav>
+
+  <!-- Optional Live AI Settings Modal -->
+  <dialog id="aiSettingsDialog">
+    <h3 style="margin:0 0 6px">إعدادات الذكاء الاصطناعي الحي (اختياري)</h3>
+    <p class="muted" style="margin:0 0 12px">بدون مفتاح، يعمل المساعد بقاعدة معرفية محلية موثّقة بدون أخطاء. عند إضافة مفتاح Gemini API يتم حفظه محلياً على جهازك فقط لتفعيل المحادثة الحية وقراءة صور الأسئلة.</p>
+    <div class="field mb-2">
+      <label for="geminiKeyInput">مفتاح Gemini API</label>
+      <input id="geminiKeyInput" type="password" class="input" dir="ltr" autocomplete="off" placeholder="AIza...">
+    </div>
+    <div class="field mb-2">
+      <label for="geminiModelInput">النموذج</label>
+      <select id="geminiModelInput" class="select" dir="ltr">
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+        <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+      </select>
+    </div>
+    <div class="flex-wrap" style="justify-content:flex-end;margin-top:14px">
+      <button id="clearGeminiKeyBtn" class="btn btn-sm">إزالة المفتاح</button>
+      <button id="closeAiDialogBtn" class="btn btn-sm">إلغاء</button>
+      <button id="saveGeminiKeyBtn" class="btn btn-primary btn-sm">حفظ</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

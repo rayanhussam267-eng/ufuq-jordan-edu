@@ -1,0 +1,21 @@
+{
+  "name": "أُفُق التعليمي | المنهج الأردني الذكي",
+  "short_name": "أُفُق التعليمي",
+  "description": "تطبيق ذكاء اصطناعي تعليمي للمنهج الأردني (الصف السادس – الثاني ثانوي 2026/2027) مع شروحات وملخصات وصور ناطقة واختبارات تفاعلية وأدوات للمعلم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f6f3",
+  "theme_color": "#0f5c4d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
